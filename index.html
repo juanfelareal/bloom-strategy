@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Estrategia Bloom - Descarga gratis | Juan Felipe León</title>
+  <meta name="description" content="Descubre por qué Bloom vende más que el 99% de ecommerce y cómo aplicar su estrategia a tu marca.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="La Estrategia Bloom - Caso de Estudio Gratis">
+  <meta property="og:description" content="Por qué esta marca vende más que el 99% de ecommerce del mundo, y cómo puedes replicarlo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://juanfleonleon.com/bloom">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0D1B2A;
+      --green: #4ADE80;
+      --green-dark: #16a34a;
+      --cream: #F5F0EB;
+      --gray: #64748b;
+      --gray-light: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--navy);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glow effects */
+    .glow-green {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(74, 222, 128, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -200px;
+      right: -200px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-teal {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(127, 185, 187, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: -100px;
+      left: -100px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header */
+    header {
+      padding: 24px 0;
+    }
+
+    .logo {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      padding: 60px 0;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: var(--green);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--gray-light);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+
+    /* Bullet points */
+    .hero-bullets {
+      list-style: none;
+      margin-bottom: 0;
+    }
+
+    .hero-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hero-bullets li svg {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      color: var(--green);
+      margin-top: 2px;
+    }
+
+    /* Form card */
+    .form-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      color: var(--navy);
+    }
+
+    .form-card h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .form-card .subtitle {
+      color: var(--gray);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
+    }
+
+    .form-group input::placeholder {
+      color: #94a3b8;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .btn-submit svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 16px;
+    }
+
+    /* Social proof */
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .avatars {
+      display: flex;
+    }
+
+    .avatars span {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      border: 2px solid white;
+      margin-left: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .avatars span:first-child {
+      margin-left: 0;
+    }
+
+    .social-proof p {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    /* Beehiiv form wrapper */
+    .beehiiv-form-wrapper {
+      margin: 24px 0;
+      min-height: 120px;
+    }
+
+    .social-proof p strong {
+      color: var(--navy);
+    }
+
+    /* What you'll learn section */
+    .learn-section {
+      padding: 80px 0;
+      background: var(--cream);
+    }
+
+    .learn-section .container {
+      max-width: 800px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--green-dark);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .learn-section h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: var(--navy);
+      margin-bottom: 40px;
+    }
+
+    .learn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .learn-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .learn-card .number {
+      width: 40px;
+      height: 40px;
+      background: var(--green);
+      color: var(--navy);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .learn-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .learn-card p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* About section */
+    .about-section {
+      padding: 80px 0;
+      background: var(--navy);
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .about-photo {
+      width: 120px;
+      height: 120px;
+      min-width: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .about-text h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .about-text .role {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      color: var(--gray-light);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* CTA section */
+    .cta-section {
+      padding: 80px 0;
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .cta-section h2 span {
+      color: var(--green-dark);
+    }
+
+    .cta-section p {
+      color: var(--gray);
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: var(--navy);
+      color: white;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(13, 27, 42, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    .form-success svg {
+      width: 64px;
+      height: 64px;
+      color: var(--green-dark);
+      margin-bottom: 16px;
+    }
+
+    .form-success h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 40px 0 60px;
+      }
+
+      .form-card {
+        max-width: 480px;
+      }
+
+      .learn-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-card {
+        padding: 28px;
+        border-radius: 20px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+        letter-spacing: -1px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .glow-green, .glow-teal {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-green"></div>
+  <div class="glow-teal"></div>
+
+  <header>
+    <div class="container">
+      <div class="logo">Juan Felipe León</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            PDF Gratis
+          </div>
+          <h1>Por qué <span>Bloom</span> vende más que el 99% de ecommerce</h1>
+          <p class="hero-subtitle">
+            Y no es por el producto. Es por algo que la gran mayoría de marcas ignoran. Descarga el caso de estudio y aprende cómo replicarlo.
+          </p>
+          <ul class="hero-bullets">
+            <li>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Los 3 pilares de la estrategia Bloom
+            </li>
+            <li>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Cómo vender identidad, no solo producto
+            </li>
+            <li>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              Framework de implementación paso a paso
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <h2>Descarga el caso de estudio</h2>
+          <p class="subtitle">Recíbelo directo en tu correo.</p>
+
+          <!-- Beehiiv Form -->
+          <div class="beehiiv-form-wrapper">
+            <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="1428e2e0-ae89-496c-919c-90a04a71ed3f"></script>
+          </div>
+
+          <p class="form-note">Sin spam. Solo contenido de valor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="learn-section">
+    <div class="container">
+      <span class="section-tag">Lo que aprenderás</span>
+      <h2>Los 3 pilares de la estrategia Bloom</h2>
+
+      <div class="learn-grid">
+        <div class="learn-card">
+          <div class="number">1</div>
+          <h3>Vende identidad</h3>
+          <p>Cómo convertir un producto commodity en algo aspiracional que la gente quiere comprar por lo que representa.</p>
+        </div>
+        <div class="learn-card">
+          <div class="number">2</div>
+          <h3>Segmenta desde el clic</h3>
+          <p>Por qué Bloom clasifica a sus visitantes y cómo crear comunicación personalizada por tipo de comprador.</p>
+        </div>
+        <div class="learn-card">
+          <div class="number">3</div>
+          <h3>Diseña para recompra</h3>
+          <p>El modelo de negocio basado en retención y cómo hacer que tu producto se vuelva un hábito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-photo">JF</div>
+        <div class="about-text">
+          <h3>Juan Felipe León</h3>
+          <p class="role">Estratega de Ecommerce & Marketing Digital</p>
+          <p>Llevo más de una década creando y acompañando ecommerce exitosos. He ayudado a marcas a pasar de cero a millones en ventas, y sigo estudiando qué hacen diferente las mejores del mundo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>¿Listo para aplicar <span>la estrategia</span>?</h2>
+      <p>Descarga el caso de estudio gratis y empieza hoy.</p>
+      <a href="#" class="btn-cta" onclick="document.querySelector('.hero').scrollIntoView({behavior: 'smooth'}); return false;">
+        Quiero el PDF
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Juan Felipe León · <a href="https://instagram.com/juanfleonleon" target="_blank">@juanfleonleon</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

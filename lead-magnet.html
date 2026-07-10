@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Estrategia Bloom — Juan Felipe León</title>
+
+    <meta property="og:title" content="La Estrategia Bloom — Caso de Estudio">
+    <meta property="og:description" content="Por qué esta marca vende más que el 99% de ecommerce del mundo, y cómo replicarlo en tu negocio.">
+    <meta property="og:type" content="website">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --bg: #F5F0EB;
+            --ink: #14201c;
+            --muted: #6b7280;
+            --line: rgba(13,27,42,0.1);
+            --green: #16a34a;
+            --green-light: #4ADE80;
+            --navy: #0D1B2A;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        .page { max-width: 860px; margin: 0 auto; padding: 64px 40px 80px; }
+
+        /* Header */
+        .doc-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 44px; }
+        .author { font-size: 14px; font-weight: 600; color: var(--ink); }
+        .doc-meta { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); text-align: right; }
+
+        /* Title block */
+        .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-bottom: 16px; }
+        h1 { font-size: 42px; font-weight: 900; letter-spacing: -1.8px; line-height: 1.08; margin-bottom: 18px; max-width: 720px; }
+        .lede { font-size: 18px; color: #374151; max-width: 660px; font-weight: 400; }
+
+        /* Sections */
+        section { margin-top: 52px; }
+        h2 { font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--navy); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+        p { font-size: 16px; color: #374151; margin-bottom: 14px; }
+        p strong { color: var(--ink); font-weight: 700; }
+        .brand { font-weight: 700; color: var(--green); }
+
+        .note { font-size: 14.5px; color: var(--muted); background: rgba(22,163,74,0.06); border-left: 3px solid var(--green); padding: 14px 18px; border-radius: 0 8px 8px 0; margin-top: 6px; }
+        .note strong { color: var(--green); }
+
+        /* Stats row */
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; margin-bottom: 24px; }
+        .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px; text-align: center; }
+        .stat-value { font-size: 36px; font-weight: 900; letter-spacing: -1.5px; color: var(--navy); line-height: 1; margin-bottom: 6px; }
+        .stat-label { font-size: 13px; color: var(--muted); }
+
+        /* Pillars */
+        .pillars { display: grid; gap: 16px; margin-top: 4px; }
+        .pillar { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px 28px; }
+        .pillar-h { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .pillar-n { width: 36px; height: 36px; background: var(--green); color: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; flex-shrink: 0; }
+        .pillar-t { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.4px; }
+        .pillar p { font-size: 15px; margin: 0 0 16px 0; color: #4b5563; }
+        .pillar-example { background: var(--bg); border-radius: 10px; padding: 16px 18px; border-left: 3px solid var(--green); }
+        .pillar-example strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--green); margin-bottom: 6px; }
+        .pillar-example span { font-size: 14px; color: #4b5563; line-height: 1.5; }
+
+        /* Framework */
+        .framework { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 4px; }
+        .fw-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 22px; text-align: center; }
+        .fw-icon { width: 52px; height: 52px; background: linear-gradient(135deg, var(--green-light) 0%, var(--green) 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 14px; }
+        .fw-card h3 { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.3px; }
+        .fw-card p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.45; }
+
+        /* Checklist */
+        .checklist { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px 28px; margin-top: 4px; }
+        .checklist h3 { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 18px; letter-spacing: -0.3px; }
+        .checklist ul { list-style: none; display: grid; gap: 12px; }
+        .checklist li { font-size: 15px; color: #4b5563; display: flex; gap: 12px; align-items: baseline; }
+        .checklist li::before { content: ''; width: 8px; height: 8px; min-width: 8px; background: var(--green); border-radius: 3px; transform: translateY(-1px); }
+
+        /* CTA block */
+        .next { margin-top: 56px; background: var(--navy); color: #fff; border-radius: 18px; padding: 40px 40px; }
+        .next h2 { color: #fff; border-bottom: 1px solid rgba(255,255,255,0.12); }
+        .next p { color: #cbd5e1; }
+        .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; background: var(--green-light); color: var(--navy); text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 26px; border-radius: 50px; transition: transform 0.2s, box-shadow 0.2s; }
+        .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(74,222,128,0.3); }
+        .cta svg { width: 18px; height: 18px; }
+
+        /* Footer */
+        .foot { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+        /* Table of contents */
+        .toc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin-bottom: 44px; }
+        .toc-title { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+        .toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+        .toc-list a { display: inline-block; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; padding: 8px 16px; background: var(--bg); border-radius: 50px; transition: all 0.2s; }
+        .toc-list a:hover { background: var(--green); color: #fff; }
+
+        /* Implementation steps */
+        .impl-steps { display: grid; gap: 20px; margin-top: 4px; }
+        .impl-step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; }
+        .impl-step-h { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .impl-step-n { width: 28px; height: 28px; background: var(--green); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+        .impl-step-t { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+        .impl-step > p { font-size: 14.5px; color: #4b5563; margin: 0 0 14px 0; }
+        .impl-actions { background: var(--bg); border-radius: 10px; padding: 16px 18px; }
+        .impl-actions strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--green); margin-bottom: 10px; }
+        .impl-actions ul { list-style: none; display: grid; gap: 8px; }
+        .impl-actions li { font-size: 13.5px; color: #374151; display: flex; gap: 10px; align-items: baseline; }
+        .impl-actions li::before { content: '→'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+        /* Responsive */
+        @media (max-width: 720px) {
+            .page { padding: 40px 22px 60px; }
+            .doc-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .doc-meta { text-align: left; }
+            h1 { font-size: 30px; letter-spacing: -1px; }
+            .lede { font-size: 16px; }
+            .stats { grid-template-columns: 1fr; }
+            .stat { padding: 18px 16px; }
+            .stat-value { font-size: 32px; }
+            .framework { grid-template-columns: 1fr; }
+            .next { padding: 30px 24px; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            .page { max-width: 100%; padding: 24px; }
+            .pillar, .stat, .fw-card, .checklist { box-shadow: none; }
+            .cta { display: none; }
+            section { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header class="doc-head">
+            <div class="author">Juan Felipe León</div>
+            <div class="doc-meta">Caso de estudio<br>2026</div>
+        </header>
+
+        <div class="eyebrow">Estrategia de ecommerce</div>
+        <h1>Por qué Bloom vende más que el 99% de ecommerce del mundo</h1>
+        <p class="lede">Y no es por el producto. Es por algo que la mayoría de marcas ignoran. Llevo más de una década creando y acompañando ecommerce exitosos, y esto es de lo mejorcito que he visto. Te cuento qué hacen diferente y cómo replicarlo.</p>
+
+        <nav class="toc">
+            <div class="toc-title">En este documento</div>
+            <ul class="toc-list">
+                <li><a href="#contexto">El contexto</a></li>
+                <li><a href="#pilares">Los 3 pilares</a></li>
+                <li><a href="#framework">El framework</a></li>
+                <li><a href="#implementacion">Cómo implementarlo</a></li>
+            </ul>
+        </nav>
+
+        <section id="contexto">
+            <h2>El contexto</h2>
+            <p>Si crees que tienes un buen producto, una buena página web, pauta corriendo y aún así la gente entra y no compra, lo que te falta es esto. <span class="brand">Bloom</span> lo entendió antes que nadie.</p>
+            <p>Convirtieron un suplemento —un producto commodity— en una marca aspiracional que la gente <strong>quiere</strong> comprar. No porque lo necesite, sino porque quiere pertenecer.</p>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">7,000+</div>
+                    <div class="stat-label">Comentarios por sorteo</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">Top 1%</div>
+                    <div class="stat-label">Ecommerce mundial</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">$300M+</div>
+                    <div class="stat-label">Valoración estimada</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pilares">
+            <h2>Los 3 pilares de Bloom</h2>
+            <div class="pillars">
+                <div class="pillar">
+                    <div class="pillar-h">
+                        <span class="pillar-n">1</span>
+                        <span class="pillar-t">Venden identidad, no producto</span>
+                    </div>
+                    <p>Bloom no vende un suplemento. Vende <strong>quién quieres ser</strong>. Cuando compras Bloom, no compras greens o proteína. Compras la versión de ti que se levanta temprano, hace ejercicio y cuida su cuerpo.</p>
+                    <div class="pillar-example">
+                        <strong>Cómo lo hacen</strong>
+                        <span>Su contenido muestra estilos de vida, no ingredientes. Rutinas matutinas, workout aesthetic, cocinas organizadas. El producto aparece como parte natural de esa vida aspiracional.</span>
+                    </div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-h">
+                        <span class="pillar-n">2</span>
+                        <span class="pillar-t">Conocen sus ángulos de venta</span>
+                    </div>
+                    <p>Cuando entras a su web, te preguntan qué estás buscando. No es decoración. Cada respuesta activa una secuencia de emails diferente, con mensajes que resuenan con <strong>tu motivación específica</strong>.</p>
+                    <div class="pillar-example">
+                        <strong>Los 4 perfiles de Bloom</strong>
+                        <span>1) Energía y enfoque — 2) Digestión y gut health — 3) Fitness y recuperación — 4) Bienestar general. Cada uno recibe comunicación personalizada.</span>
+                    </div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-h">
+                        <span class="pillar-n">3</span>
+                        <span class="pillar-t">Diseñan para la recompra</span>
+                    </div>
+                    <p>Bloom no busca una venta. Busca un matrimonio. Su modelo está basado en suscripción, pero más allá de eso, toda su narrativa está diseñada para que el producto se vuelva parte de tu rutina. <strong>No es algo que compras, es algo que "eres".</strong></p>
+                    <div class="pillar-example">
+                        <strong>Cómo lo hacen</strong>
+                        <span>Precios que incentivan suscripción (15-20% descuento). Contenido sobre hábitos y rutinas. Comunidad activa. El producto se vuelve parte de tu identidad.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="framework">
+            <h2>El framework: cómo se conecta todo</h2>
+            <p>Los tres pilares se refuerzan mutuamente. No funcionan por separado. Tu Instagram siembra, tu web cosecha, y tu email retiene.</p>
+            <div class="framework">
+                <div class="fw-card">
+                    <div class="fw-icon">📱</div>
+                    <h3>Instagram siembra</h3>
+                    <p>Contenido de estilo de vida y comunidad. No vendes, inspiras. Construyes el "yo ideal" de tu cliente.</p>
+                </div>
+                <div class="fw-card">
+                    <div class="fw-icon">🛒</div>
+                    <h3>Web cosecha</h3>
+                    <p>Quiz para segmentar visitantes. Ofertas de suscripción. Landing pages por ángulo de venta.</p>
+                </div>
+                <div class="fw-card">
+                    <div class="fw-icon">📧</div>
+                    <h3>Email retiene</h3>
+                    <p>Secuencias personalizadas por perfil. Contenido de valor mezclado con ofertas de recompra.</p>
+                </div>
+            </div>
+            <p class="note" style="margin-top: 20px;">El sitio web de Bloom <strong>cosecha lo que siembra el Instagram</strong> y el email marketing. El error es tratar cada canal por separado.</p>
+        </section>
+
+        <section id="implementacion">
+            <h2>Cómo implementarlo en tu marca</h2>
+            <p>Esto no es teoría. Son pasos concretos que puedes ejecutar esta semana. Cada uno viene con acciones específicas.</p>
+
+            <div class="impl-steps">
+                <div class="impl-step">
+                    <div class="impl-step-h">
+                        <span class="impl-step-n">1</span>
+                        <span class="impl-step-t">Define el "yo aspiracional" de tu cliente</span>
+                    </div>
+                    <p>Tu cliente no compra un producto, compra la versión de sí mismo que quiere ser. Necesitas tener clarísimo quién es esa persona.</p>
+                    <div class="impl-actions">
+                        <strong>Acciones concretas</strong>
+                        <ul>
+                            <li>Escribe en una hoja: "Mi cliente quiere ser alguien que ___" y completa 5 versiones</li>
+                            <li>Revisa los comentarios de tus mejores clientes — ¿qué dicen que cambió en su vida?</li>
+                            <li>Busca en redes cómo se describen las personas que compran productos como el tuyo</li>
+                            <li>Crea un "mood board" visual del estilo de vida de tu cliente ideal</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="impl-step">
+                    <div class="impl-step-h">
+                        <span class="impl-step-n">2</span>
+                        <span class="impl-step-t">Identifica tus 3-4 ángulos de venta</span>
+                    </div>
+                    <p>Las personas compran el mismo producto por razones diferentes. Necesitas saber cuáles son esas razones para hablarle a cada una.</p>
+                    <div class="impl-actions">
+                        <strong>Acciones concretas</strong>
+                        <ul>
+                            <li>Revisa tus últimas 50 ventas y clasifica por qué compraron (pregunta directa o inferencia)</li>
+                            <li>Haz una encuesta post-compra: "¿Qué te motivó a comprar?" con opciones múltiples</li>
+                            <li>Agrupa las respuestas en 3-4 categorías claras (ej: "quiero más energía", "quiero verme mejor")</li>
+                            <li>Dale un nombre memorable a cada ángulo para usar internamente</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="impl-step">
+                    <div class="impl-step-h">
+                        <span class="impl-step-n">3</span>
+                        <span class="impl-step-t">Crea un mecanismo de segmentación en tu web</span>
+                    </div>
+                    <p>Desde el primer clic, tu visitante debe ser clasificado para recibir comunicación personalizada.</p>
+                    <div class="impl-actions">
+                        <strong>Acciones concretas</strong>
+                        <ul>
+                            <li>Crea un quiz con Typeform, Octane AI (Shopify) o incluso un popup simple</li>
+                            <li>La pregunta clave: "¿Qué es lo que más te interesa lograr?" con tus 3-4 ángulos como opciones</li>
+                            <li>Conecta las respuestas con tags en tu herramienta de email (Klaviyo, Mailchimp, etc.)</li>
+                            <li>Opcional: muestra productos diferentes según la respuesta del quiz</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="impl-step">
+                    <div class="impl-step-h">
+                        <span class="impl-step-n">4</span>
+                        <span class="impl-step-t">Diseña secuencias de email por segmento</span>
+                    </div>
+                    <p>Cada ángulo debe tener su propia secuencia de bienvenida. El mismo producto, diferente narrativa.</p>
+                    <div class="impl-actions">
+                        <strong>Acciones concretas</strong>
+                        <ul>
+                            <li>Crea una secuencia de 5-7 emails de bienvenida para cada ángulo</li>
+                            <li>Email 1: Confirma su motivación ("Sabemos que quieres [X], por eso...")</li>
+                            <li>Emails 2-4: Contenido de valor relacionado con su ángulo específico</li>
+                            <li>Emails 5-7: Oferta con copy que habla a su motivación, no genérico</li>
+                            <li>Usa testimonios de clientes que compraron por la misma razón</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="impl-step">
+                    <div class="impl-step-h">
+                        <span class="impl-step-n">5</span>
+                        <span class="impl-step-t">Implementa incentivos de recompra</span>
+                    </div>
+                    <p>Tu negocio no es rentable si vendes una sola vez. Diseña para que vuelvan.</p>
+                    <div class="impl-actions">
+                        <strong>Acciones concretas</strong>
+                        <ul>
+                            <li>Ofrece suscripción con 15-20% de descuento (usa Recharge, Skio o similar en Shopify)</li>
+                            <li>Crea bundles que duren 30-60 días para que el producto se vuelva hábito</li>
+                            <li>Configura emails de reposición automáticos (ej: "Ya casi se te acaba, ¿pedimos más?")</li>
+                            <li>Lanza un programa de referidos: cliente trae cliente con incentivo para ambos</li>
+                            <li>Crea contenido que refuerce el hábito: "Día 30 usando [producto], esto es lo que noté"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="impl-step">
+                    <div class="impl-step-h">
+                        <span class="impl-step-n">6</span>
+                        <span class="impl-step-t">Transforma tu contenido de producto a estilo de vida</span>
+                    </div>
+                    <p>Deja de mostrar el producto. Muestra la vida que la gente quiere vivir, con el producto como parte natural.</p>
+                    <div class="impl-actions">
+                        <strong>Acciones concretas</strong>
+                        <ul>
+                            <li>Por cada post de producto, haz 3 posts de estilo de vida donde el producto aparece de fondo</li>
+                            <li>Muestra rutinas completas, no solo el momento de uso del producto</li>
+                            <li>Usa UGC (contenido de usuarios reales) — pídelo a cambio de descuentos</li>
+                            <li>Crea una estética visual consistente que la gente quiera imitar</li>
+                            <li>Los captions deben hablar de aspiraciones, no de características del producto</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <p class="note" style="margin-top: 24px;"><strong>Consejo final:</strong> No intentes implementar todo de una vez. Empieza por definir tus ángulos (paso 2) y segmentar tu email (pasos 3-4). Eso solo ya te diferencia del 90% de las marcas.</p>
+        </section>
+
+        <div class="next">
+            <h2>¿Quieres que analice tu marca?</h2>
+            <p>Si quieres que te ayude a entender el ecosistema de tu marca y a implementar esta estrategia en tu ecommerce, escríbeme. Llevo más de una década haciendo crecer negocios con esto.</p>
+            <a class="cta" href="https://instagram.com/juanfleonleon" target="_blank">
+                Escríbeme por Instagram
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+        </div>
+
+        <div class="foot">
+            <span>Por Juan Felipe León</span>
+            <span>@juanfleonleon</span>
+        </div>
+
+    </div>
+</body>
+</html>
